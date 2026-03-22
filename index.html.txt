@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahnaz Co Constructor</title>
+<style>
+body { margin:0; font-family: Arial, sans-serif; }
+header { background:#111; color:#fff; padding:20px; text-align:center; }
+.hero { position:relative; height:400px; overflow:hidden; }
+.hero img { width:100%; height:400px; object-fit:cover; display:block; margin-bottom:10px; }
+.hero-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#fff; text-align:center; }
+.btn { padding:12px 25px; margin:10px; background:#f4b400; color:#000; border:none; border-radius:5px; cursor:pointer; }
+section { padding:50px 20px; text-align:center; }
+.grid { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+.box { width:280px; background:#f5f5f5; padding:20px; border-radius:10px; text-align:left; }
+footer { background:#111; color:#fff; text-align:center; padding:20px; }
+input, select { padding:10px; margin:5px; width:200px; border-radius:5px; border:1px solid #ccc; }
+.lightbox { display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; }
+.lightbox img { max-width:90%; max-height:90%; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Shahnaz Co Constructor</h1>
+<p>Professional Construction Services in Karachi</p>
+</header>
+
+<div class="hero">
+<img src="images/hero1.jpg">
+<img src="images/hero2.jpg">
+<img src="images/hero3.jpg">
+<div class="hero-text">
+<h1>Building Your Dream Project</h1>
+<p>House | Factory | Civil & Interior</p>
+<button class="btn" onclick="generateProfilePDF()">Download Company Profile</button>
+</div>
+</div>
+
+<section>
+<h2>Company Leadership</h2>
+<ul>
+<li>CEO: Muhammad Anas Khan</li>
+<li>Director: Abdul Saboor Khan</li>
+<li>Manager: Adeeba Khan</li>
+<li>HR: Nariha Ghazal</li>
+</ul>
+<p>With 10+ years of experience in construction, Shahnaz Co Constructor delivers quality and reliable services from foundation to finishing, for both houses and factories.</p>
+</section>
+
+<section>
+<h2>2026 Fixed Rate List (Karachi)</h2>
+<div class="grid">
+<div class="box">
+<h3>House Construction</h3>
+<ul>
+<li>Foundation / Excavation: 500 PKR/sqft</li>
+<li>Grey Structure: 4000 PKR/sqft</li>
+<li>Brick Work: 180 PKR/sqft</li>
+<li>Plaster: 120 PKR/sqft</li>
+<li>Roof Casting: 360 PKR/sqft</li>
+<li>Flooring / Tiles Work: 400 PKR/sqft</li>
+<li>Paint: 96 PKR/sqft</li>
+<li>Wood Work: 2500 PKR/sqft</li>
+<li>Partition / Cabinets / Bulkhead: 1380 PKR/sqft</li>
+<li>Aluminum Glass: 2000 PKR/sqft</li>
+<li>False Ceiling: 400 PKR/sqft</li>
+<li>Decorative Items / Accessories: 350 PKR/sqft</li>
+<li>Lighting & Fixtures: 300 PKR/sqft</li>
+</ul>
+</div>
+<div class="box">
+<h3>Factory Construction</h3>
+<ul>
+<li>Foundation / Excavation: 600 PKR/sqft</li>
+<li>Steel Structure: 5000 PKR/sqft</li>
+<li>Brick Work: 200 PKR/sqft</li>
+<li>Plaster: 150 PKR/sqft</li>
+<li>Roofing: 500 PKR/sqft</li>
+<li>Flooring / Tiles: 450 PKR/sqft</li>
+<li>Paint: 100 PKR/sqft</li>
+<li>Doors / Windows: 1800 PKR/sqft</li>
+<li>Aluminum / Glass Panels: 2200 PKR/sqft</li>
+<li>False Ceiling: 500 PKR/sqft</li>
+<li>Lighting / Electrical: 400 PKR/sqft</li>
+<li>Safety Measures / Site Extra Charges: 150 PKR/sqft (Optional)</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Labour Rates (2026 Karachi)</h2>
+<ul>
+<li>Mason / Bricklayer: 800 PKR/day</li>
+<li>Carpenter / Wood Work: 1200 PKR/day</li>
+<li>Painter: 700 PKR/day</li>
+<li>Plumber: 1000 PKR/day</li>
+<li>Electrician: 1000 PKR/day</li>
+<li>Helper / Labour: 500 PKR/day</li>
+</ul>
+<p><b>*Labour rates are standard for Karachi 2026. Client can include these costs in overall project quotation.*</b></p>
+</section>
+
+<section>
+<h2>Get Instant Quotation</h2>
+<p>Select project type, enter total area, optional safety/site charges, and number of labour days:</p>
+<select id="projectType">
+<option value="house">House Construction</option>
+<option value="factory">Factory Construction</option>
+</select>
+<input type="number" id="area" placeholder="Enter sqft">
+<input type="number" id="extra" placeholder="Safety / Site Extra Charges per sqft (optional)">
+<input type="number" id="labourDays" placeholder="Total Labour Days">
+<button class="btn" onclick="calculateQuote()">Calculate Quote</button>
+<p id="result"></p>
+</section>
+
+<section>
+<h2>Company Profile PDF</h2>
+<p>You can view or download the full company profile here:</p>
+<a href="pdf/Company_Profile.pdf" download>
+<button class="btn">Download Profile PDF</button>
+</a>
+</section>
+
+<section>
+<h2>Our Projects Gallery</h2>
+<div class="grid">
+<img src="images/project1.jpg" onclick="openLightbox(this)" style="width:250px; cursor:pointer;">
+<img src="images/project2.jpg" onclick="openLightbox(this)" style="width:250px; cursor:pointer;">
+<img src="images/project3.jpg" onclick="openLightbox(this)" style="width:250px; cursor:pointer;">
+</div>
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-img" src="">
+</div>
+</section>
+
+<section>
+<h2>Contact Us</h2>
+<p>Karachi, Pakistan</p>
+<p>0330-2738197</p>
+<p>anas.engineering16@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 Shahnaz Co Constructor</p>
+</footer>
+
+<script>
+// Quotation Calculator
+const houseRates={foundation:500,grey:4000,brick:180,plaster:120,roof:360,floor:400,paint:96,wood:2500,partition:1380,aluminum:2000,ceiling:400,decor:350,lighting:300};
+const factoryRates={foundation:600,steel:5000,brick:200,plaster:150,roof:500,floor:450,paint:100,doors:1800,aluminum:2200,ceiling:500,lighting:400,safety:150};
+const labourRates={mason:800,carpenter:1200,painter:700,plumber:1000,electrician:1000,helper:500};
+
+function calculateQuote(){
+ let type=document.getElementById('projectType').value;
+ let area=parseFloat(document.getElementById('area').value);
+ let extra=parseFloat(document.getElementById('extra').value)||0;
+ let labourDays=parseFloat(document.getElementById('labourDays').value)||0;
+ if(isNaN(area)||area<=0){document.getElementById('result').innerText='Please enter a valid area';return;}
+ let total=0;
+ if(type==='house'){for(let key in houseRates){total+=houseRates[key]*area;}}
+ else{for(let key in factoryRates){if(key!=='safety'){total+=factoryRates[key]*area;}} total+=extra*area;}
+ let totalLabour=(labourRates.mason+labourRates.carpenter+labourRates.painter+labourRates.plumber+labourRates.electrician+labourRates.helper)*labourDays;
+ total+=totalLabour;
+ document.getElementById('result').innerText=`Estimated Price (Including Labour): PKR ${total.toLocaleString()}`;
+}
+
+// Lightbox Gallery
+function openLightbox(img){document.getElementById('lightbox-img').src=img.src;document.getElementById('lightbox').style.display='flex';}
+function closeLightbox(){document.getElementById('lightbox').style.display='none';}
+
+// PDF Generator
+function generateProfilePDF(){
+ const doc = new jsPDF();
+ doc.setFontSize(16);
+ doc.text('Shahnaz Co Constructor - Company Profile', 20, 20);
+ doc.setFontSize(12);
+ doc.text('CEO: Muhammad Anas Khan', 20, 40);
+ doc.text('Director: Abdul Saboor Khan', 20, 50);
+ doc.text('Manager: Adeeba Khan', 20, 60);
+ doc.text('HR: Nariha Ghazal', 20, 70);
+ doc.text('10+ Years Experience in Construction', 20, 80);
+ doc.text('Services: Civil, Interior, Project Management', 20, 90);
+ doc.text('Contact: 0330-2738197 | anas.engineering16@gmail.com', 20, 100);
+ doc.save('Company_Profile.pdf');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
