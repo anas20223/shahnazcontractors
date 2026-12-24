@@ -79,12 +79,25 @@ def publish_to_facebook(
     graph_version: str,
     post: dict,
 ) -> dict:
+    video_url = (post.get("video_url") or "").strip()
     image_url = (post.get("image_url") or "").strip()
     message = (post.get("message") or "").strip()
+    title = (post.get("title") or "").strip()
     if not message:
         raise ValueError("Post message is empty.")
 
-    if image_url:
+    timeout = 30
+    if video_url:
+        endpoint = f"https://graph-video.facebook.com/{graph_version}/{page_id}/videos"
+        payload = {
+            "file_url": video_url,
+            "description": message,
+            "access_token": access_token,
+        }
+        if title:
+            payload["title"] = title
+        timeout = 90
+    elif image_url:
         endpoint = f"https://graph.facebook.com/{graph_version}/{page_id}/photos"
         payload = {"url": image_url, "caption": message, "access_token": access_token}
     else:
@@ -95,7 +108,7 @@ def publish_to_facebook(
     req = urllib.request.Request(endpoint, data=data, method="POST")
 
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
             body = resp.read().decode("utf-8", errors="replace")
             return json.loads(body)
     except urllib.error.HTTPError as exc:
@@ -131,11 +144,17 @@ def main() -> int:
     post_day = post.get("day", idx + 1)
     title = post.get("title", f"Post #{idx + 1}")
     category = post.get("category", "general")
+    video_url = post.get("video_url")
     image_url = post.get("image_url")
 
     print(f"Date (PKT): {today_pkt} {now_pkt.strftime('%H:%M')}")
     print(f"Selected: Day {post_day} / {len(posts)} [{category}] — {title}")
-    print(f"Image attached: {image_url or 'No (text-only feed post)'}")
+    if video_url:
+        print(f"Media attached: VIDEO ({video_url})")
+    elif image_url:
+        print(f"Media attached: IMAGE ({image_url})")
+    else:
+        print("Media attached: None (text-only feed post)")
 
     if dry_run:
         print("\n--- DRY RUN PREVIEW (no post published, state unchanged) ---")

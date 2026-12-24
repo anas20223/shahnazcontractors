@@ -60,6 +60,7 @@ Meta (Facebook) API **personal profile** par auto-posting allow nahi karta — s
 | `automation/post_to_facebook.py` | Python script jo Meta Graph API ke zariye post publish karta hai |
 | `automation/media/promo-services.jpg` | Branded client-getting poster image |
 | `automation/media/promo-hiring.jpg` | Branded "WE ARE HIRING" poster image |
+| `automation/media/shahnaz_promo_reel.mp4` | 9:16 vertical promotional Reel (Urdu voiceover, Day 1 auto-post) |
 | `.github/workflows/facebook-daily-post.yml` | Daily schedule (11:00 AM PKT) aur manual test runner |
 
 ---
