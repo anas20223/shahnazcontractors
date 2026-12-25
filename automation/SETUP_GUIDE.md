@@ -55,12 +55,11 @@ Meta (Facebook) API **personal profile** par auto-posting allow nahi karta — s
 ## Files in This Folder
 | File | Kaam |
 |---|---|
-| `automation/posts.json` | 30 din ki ready English + Roman Urdu posts (Services + Hiring + Tips) |
+| `automation/posts.json` | 30 din ki ready English + Roman Urdu client-getting posts (Services + Projects + Tips) |
 | `automation/state.json` | Yaad rakhta hai ke agli kaun si post jaani hai (auto-updated) |
 | `automation/post_to_facebook.py` | Python script jo Meta Graph API ke zariye post publish karta hai |
 | `automation/media/promo-services.jpg` | Branded client-getting poster image |
-| `automation/media/promo-hiring.jpg` | Branded "WE ARE HIRING" poster image |
-| `automation/media/shahnaz_promo_reel.mp4` | 9:16 vertical promotional Reel (Urdu voiceover, Day 1 auto-post) |
+| `automation/media/shahnaz_real_work_reel.mp4` | 9:16 vertical real-site Reel (Urdu voiceover, Day 1 auto-post) |
 | `.github/workflows/facebook-daily-post.yml` | Daily schedule (11:00 AM PKT) aur manual test runner |
 
 ---
